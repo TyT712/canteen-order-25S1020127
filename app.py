@@ -33,6 +33,10 @@ def them_vao_gio(ma_mon, so_luong):
 
 
 def xem_gio_hang():
+    if not gio_hang:
+        print("Giỏ hàng trống")
+        return 0
+
     tong_tien = 0
     for ma_mon, so_luong in gio_hang.items():
         mon_tim_thay = _tim_mon(ma_mon)
@@ -40,7 +44,9 @@ def xem_gio_hang():
             continue
         thanh_tien = mon_tim_thay["gia"] * so_luong
         tong_tien += thanh_tien
-        print(f"{mon_tim_thay['ten']} - Số lượng: {so_luong} - Thành tiền: {thanh_tien}")
+        print(f"{mon_tim_thay['ten']} - Số lượng: {so_luong} - Thành tiền: {thanh_tien} đồng")
+
+    print(f"Tổng tiền các món: {tong_tien} đồng")
     return tong_tien
 
 
