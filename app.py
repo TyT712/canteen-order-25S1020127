@@ -17,11 +17,18 @@ def _tim_mon(ma_mon):
 
 
 def them_vao_gio(ma_mon, so_luong):
+    if so_luong <= 0:
+        return False
+
     mon_tim_thay = _tim_mon(ma_mon)
     if mon_tim_thay is None:
         return False
 
-    gio_hang[ma_mon] = gio_hang.get(ma_mon, 0) + so_luong
+    so_luong_moi = gio_hang.get(ma_mon, 0) + so_luong
+    if so_luong_moi > mon_tim_thay["con_lai"]:
+        return False
+
+    gio_hang[ma_mon] = so_luong_moi
     return True
 
 
