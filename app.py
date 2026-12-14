@@ -33,7 +33,15 @@ def them_vao_gio(ma_mon, so_luong):
 
 
 def xem_gio_hang():
-    pass
+    tong_tien = 0
+    for ma_mon, so_luong in gio_hang.items():
+        mon_tim_thay = _tim_mon(ma_mon)
+        if mon_tim_thay is None:
+            continue
+        thanh_tien = mon_tim_thay["gia"] * so_luong
+        tong_tien += thanh_tien
+        print(f"{mon_tim_thay['ten']} - Số lượng: {so_luong} - Thành tiền: {thanh_tien}")
+    return tong_tien
 
 
 def thanh_toan(tien_khach_dua):
