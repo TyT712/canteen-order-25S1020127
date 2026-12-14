@@ -64,6 +64,12 @@ def thanh_toan(tien_khach_dua):
     if tien_khach_dua < tong_phai_tra:
         return -1
 
+    for ma_mon, so_luong in gio_hang.items():
+        mon_tim_thay = _tim_mon(ma_mon)
+        if mon_tim_thay is not None:
+            mon_tim_thay["con_lai"] -= so_luong
+
+    gio_hang.clear()
     return tien_khach_dua - tong_phai_tra
 
 
